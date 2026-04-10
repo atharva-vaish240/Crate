@@ -9,6 +9,7 @@ export default function Login() {
   const [isActive, setIsActive] = useState(false);
   const { isOpen, onOpen, onClose } = useDisclosure();
   const navigate = useNavigate();
+  const [signUpErrors, setSignUpErrors] = useState({ name: '', email: '', password: '' });
 
   const handleRegisterClick = () => {
     setIsActive(true);
@@ -18,9 +19,9 @@ export default function Login() {
     setIsActive(false);
   };
   const forgetpassword = () => {
-    
-      onOpen();
-    
+
+    onOpen();
+
 
   };
 
@@ -30,14 +31,34 @@ export default function Login() {
     const name = document.getElementById('name').value;
     const email = document.getElementById('reg-email').value;
     const password = document.getElementById('reg-password').value;
+
+    let newErrors = { name: '', email: '', password: '' };
+    let isValid = true;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    
     if (!name || !email || !password) {
       alert('Please fill in all fields');
-      return;
     }
+    
+    else if (!emailRegex.test(email)) {
+      newErrors.email = 'Please enter a valid email address';
+      isValid = false;
+    }
+
+    else if (password.length < 8) {
+      newErrors.password = 'Password must be at least 8 characters';
+      isValid = false;
+    }
+
+    setSignUpErrors(newErrors);
+
+    if (!isValid) return;
+
     // Here you would typically send the data to your server
     axios.post('http://localhost:8080/register', { username: name, email, password })
       .then(response => {
-        
+
 
         console.log('Registration successful:', response.data);
         handleLoginClick();
@@ -60,27 +81,27 @@ export default function Login() {
       return;
     }
 
-axios.post(`http://localhost:8080/login`, { username:username, password:password },
-  {
-    headers: {
-      'Content-Type': 'application/json'
-    }
-  })
-  .then(res => {
-    
-    if (res.data) {
-      console.log('Login successful:', res.data);
-      alert('Login successful!');
+    axios.post(`http://localhost:8080/login`, { username: username, password: password },
+      {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(res => {
 
-      // Here you can redirect the user or perform any other actions after successful login
-      
-      navigate('./notes',{state: { username: username }});
+        if (res.data) {
+          console.log('Login successful:', res.data);
+          alert('Login successful!');
 
-    } else {
-      alert('Login failed. Please check your credentials.');
-    }
-  })
-  .catch(err => console.error("There was an error logging in!", err));
+          // Here you can redirect the user or perform any other actions after successful login
+
+          navigate('./notes', { state: { username: username } });
+
+        } else {
+          alert('Login failed. Please check your credentials.');
+        }
+      })
+      .catch(err => console.error("There was an error logging in!", err));
 
 
   };
@@ -102,16 +123,16 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
       top: 0,
       left: 0
     }}>
-      <link 
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" 
+      <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
         rel="stylesheet"
       />
-      <link 
-        rel="stylesheet" 
+      <link
+        rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
       />
-      
-      <div 
+
+      <div
         className={`container ${isActive ? 'active' : ''}`}
         style={{
           backgroundColor: '#fff',
@@ -125,7 +146,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
         }}
       >
         {/* Sign Up Form */}
-        <div 
+        <div
           className="form-container sign-up"
           style={{
             position: 'absolute',
@@ -180,7 +201,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
                 <i className="fa-brands fa-facebook-f"></i>
               </a>
             </div>
-            <span style={{ fontSize: '12px', margin: '10px 0',color:'black'  }}>or use your email for registration</span>
+            <span style={{ fontSize: '12px', margin: '10px 0', color: 'black' }}>or use your email for registration</span>
 
 
 
@@ -205,6 +226,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
               width: '100%',
               outline: 'none'
             }} />
+            {signUpErrors.name && <span style={{ color: 'red', fontSize: '11px', alignSelf: 'flex-start', marginLeft: '5px', marginTop: '-4px', marginBottom: '4px' }}>{signUpErrors.name}</span>}
             <input id="reg-email" type="email" placeholder="Email" style={{
               backgroundColor: '#eee',
               border: 'none',
@@ -216,6 +238,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
               width: '100%',
               outline: 'none'
             }} />
+            {signUpErrors.email && <span style={{ color: 'red', fontSize: '11px', alignSelf: 'flex-start', marginLeft: '5px', marginTop: '-4px', marginBottom: '4px' }}>{signUpErrors.email}</span>}
             <input id="reg-password" type="password" placeholder="Password" style={{
               backgroundColor: '#eee',
               border: 'none',
@@ -227,7 +250,8 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
               width: '100%',
               outline: 'none'
             }} />
-            <button 
+            {signUpErrors.password && <span style={{ color: 'red', fontSize: '11px', alignSelf: 'flex-start', marginLeft: '5px', marginTop: '-4px', marginBottom: '4px' }}>{signUpErrors.password}</span>}
+            <button
               onClick={handleSubmitSignUp}
               style={{
                 backgroundColor: '#12813c',
@@ -249,7 +273,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
         </div>
 
         {/* Sign In Form */}
-        <div 
+        <div
           className="form-container sign-in"
           style={{
             position: 'absolute',
@@ -316,7 +340,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
 
 
 
-            <span style={{ fontSize: '12px', margin: '10px 0', color:'#000' }}>or use your email password</span>
+            <span style={{ fontSize: '12px', margin: '10px 0', color: '#000' }}>or use your email password</span>
             <input id="email" type="email" placeholder="Email" style={{
               backgroundColor: '#eee',
               border: 'none',
@@ -331,7 +355,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
             <input id="password" type="password" placeholder="Password" style={{
               backgroundColor: '#eee',
               border: 'none',
-               color: '#000',
+              color: '#000',
               margin: '8px 0',
               padding: '10px 15px',
               fontSize: '13px',
@@ -340,17 +364,17 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
               outline: 'none'
             }} />
             <a
-            href='#'
-            onClick={() => forgetpassword()} 
-            style={{
-              color: '#333',
+              href='#'
+              onClick={() => forgetpassword()}
+              style={{
+                color: '#333',
 
-              fontSize: '13px',
-              textDecoration: 'none',
-              margin: '15px 0 10px'
-            }}>Forget Your Password?</a>
-            <button 
-              type="button" 
+                fontSize: '13px',
+                textDecoration: 'none',
+                margin: '15px 0 10px'
+              }}>Forget Your Password?</a>
+            <button
+              type="button"
               onClick={handleSubmitSignIn}
               style={{
                 backgroundColor: '#12813c',
@@ -384,7 +408,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
 
 
         {/* Toggle Container */}
-        <div 
+        <div
           className="toggle-container"
           style={{
             position: 'absolute',
@@ -399,7 +423,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
             transform: isActive ? 'translateX(-100%)' : 'translateX(0)'
           }}
         >
-          <div 
+          <div
             className="toggle"
             style={{
               backgroundColor: '#12813c',
@@ -413,12 +437,12 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
               transition: 'all 0.6s ease-in-out'
             }}
           >
-            <div 
+            <div
               className="toggle-panel toggle-left"
               style={{
                 position: 'absolute',
                 width: '50%',
-                
+
                 height: '100%',
                 display: 'flex',
                 alignItems: 'center',
@@ -438,7 +462,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
                 letterSpacing: '0.3px',
                 margin: '20px 0'
               }}>Enter your personal details to use all of site features</p>
-              <button 
+              <button
                 className="hiddens"
                 onClick={handleLoginClick}
                 style={{
@@ -459,7 +483,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
                 onMouseLeave={(e) => e.target.style.backgroundColor = 'transparent'}
               >Sign In</button>
             </div>
-            <div 
+            <div
               className="toggle-panel toggle-right"
               style={{
                 position: 'absolute',
@@ -484,7 +508,7 @@ axios.post(`http://localhost:8080/login`, { username:username, password:password
                 letterSpacing: '0.3px',
                 margin: '20px 0'
               }}>Register with your personal details to use all of site features</p>
-              <button 
+              <button
                 className="hiddens"
                 onClick={handleRegisterClick}
                 style={{
