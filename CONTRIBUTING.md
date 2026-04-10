@@ -46,52 +46,21 @@ Issues are tagged by difficulty. Pick a level that matches your comfort zone.
 
 ### 🟢 Easy
 > Good for first-time contributors. No deep knowledge of the codebase needed.
-
-- Fix typos or improve wording in UI labels, tooltips, or README
-- Add missing alt text or aria labels for accessibility
-- Update button styles using existing Tailwind classes
-- Fix a broken link in docs
-
-**Labels:** `good first issue`, `documentation`, `ui`
-
 ---
 
 ### 🟡 Medium
 > Requires reading existing code and understanding component structure.
 
-- Add form validation (e.g. empty note title, max character limit)
-- Improve error messages shown to the user on API failures
-- Add a loading spinner while notes are being fetched
-- Implement a character counter on the note editor
-- Add a confirmation dialog before deleting a note
-
-**Labels:** `help wanted`, `frontend`, `enhancement`
-
+-
 ---
 
 ### 🔴 Hard
 > Involves backend changes or cross-stack work. Requires understanding of Spring Boot + React flow.
 
-- Add note search/filter by keyword
-- Implement note categories or tags (frontend + backend)
-- Add pagination to the notes list
-- Implement note pinning with persistent state in MongoDB
-- Add user profile update (username/password change)
-
-**Labels:** `backend`, `fullstack`, `feature`
-
----
 
 ### ⚫ Very Hard
 > Architectural or security-level changes. Requires strong understanding of the full stack.
 
-- Implement JWT refresh token rotation
-- Add role-based access control (admin vs regular user)
-- Migrate from REST to WebSocket for real-time note sync
-- Add end-to-end encryption for note content
-- Set up CI/CD pipeline with GitHub Actions (build, test, deploy)
-
-**Labels:** `security`, `architecture`, `advanced`
 
 ---
 
